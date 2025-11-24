@@ -1,0 +1,63 @@
+BDD significa Behavior Driven Development
+
+Em português: Desenvolvimento Orientado por Comportamento.
+
+O que é isso na prática?
+É uma forma de desenvolver sistemas baseada em descrever o comportamento que o software deve ter do ponto de vista do usuário.
+Ou seja:
+° Antes de programar
+° Antes de testar
+°  Você descreve como o sistema deve se comportar
+
+
+
+  Cenário 1 — Login com sucesso
+Scenario: Login com sucesso
+  Quando eu preencho o email "teste@teste.com"
+  E eu preencho a senha "123456"
+  E clico no botão entrar
+  Então devo ser redirecionado para o dashboard
+  E devo ver a mensagem de sucesso "Você está logado com sucesso."
+Este cenário descreve o comportamento esperado quando o usuário digita os dados certos.
+
+ “Se eu digitar o email e a senha corretos, devo entrar no sistema e ver uma mensagem de sucesso.”
+________________________________________
+  2 — Login inválido
+Scenario: Login inválido
+  Quando eu preencho o email "errado@teste.com"
+  E eu preencho a senha "senhaerrada"
+  E clico no botão entrar
+  Então devo continuar na página de login
+  E devo ver a mensagem de erro "Usuário ou senha inválidos!"
+Esse cenário testa o caso negativo.
+Tradução:
+ “Se eu digitar email ou senha errados, fico na tela de login e aparece a mensagem de erro.”
+________________________________________
+  Cenário 3 — Bloqueio de acesso sem login
+Scenario: Acesso negado ao dashboard sem estar logado
+  Dado que tento acessar a página "/dashboard.php" diretamente
+  Então devo ser redirecionado para a página de login
+Esse cenário verifica segurança do sistema.
+Tradução:
+ “Se eu tentar entrar no dashboard sem estar logado, devo ser enviado de volta para o login.”
+________________________________________
+  Cenário 4 — Logout
+Scenario: Logout do sistema
+  Dado que estou logado no sistema
+  Quando clico no botão de logout
+  Então devo ser redirecionado para a página de login
+Esse cenário garante que o logout funciona.
+Tradução:
+ “Ao clicar em sair, a sessão deve encerrar e eu devo voltar para o login.”
+________________________________________
+ Resumo fácil para explicar:
+Este BDD descreve o comportamento completo do sistema de login:
+1.	Login correto → entra no dashboard
+2.	Login errado → mensagem de erro
+3.	Acesso sem login → bloqueado
+4.	Logout → volta ao login
+É um documento que funciona como:
+•	requisito de sistema
+•	documentação
+•	base para testes automatizados
+
